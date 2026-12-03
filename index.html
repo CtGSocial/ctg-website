@@ -64,7 +64,7 @@ textarea{min-height:140px;resize:vertical}
 footer{background:var(--char);color:var(--lt);padding:3rem 0;font-size:.95rem}
 footer a{color:var(--sun)}
 footer p{max-width:80ch}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.chat-only{display:none}.has-chat .chat-only{display:inline}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:1.5rem}.hlogo{order:-1;max-width:230px;justify-self:start}.split,.cols{grid-template-columns:1fr;gap:1.5rem}nav a:not(.btn){display:none}section{padding:3rem 0}}
 @media(prefers-reduced-motion:reduce){.gap span{animation:none;width:6px}html{scroll-behavior:auto}}
 </style>
@@ -130,9 +130,9 @@ footer p{max-width:80ch}
 <section id="contact"><div class="wrap cols">
   <div>
     <h2>Ask us a question</h2>
-    <p>Send us a message and we will reply by email. For a quicker answer, use the chat bubble at the bottom right of this page when it shows as online. Live chat is run by a third-party service, tawk.to, which is based in the US and handles chat messages for us. See the <a href="#privacy">privacy notice</a> for details.</p>
+    <p>Send us a message and we will reply by email.<span class="chat-only"> For a quicker answer, use the chat bubble at the bottom right of this page when it shows as online. Live chat is run by a third-party service, tawk.to, which is based in the US and handles chat messages for us. See the <a href="#privacy">privacy notice</a> for details.</span></p>
     <p class="urgent">In an emergency call 999. If you are in danger, do not wait for a reply from us. For non-emergency police matters call 101. For urgent health advice call NHS 111.</p>
-    <p>Please don’t include immigration status details, medical details or documents in this form or in chat. We will ask only for what we need later, if we need it.</p>
+    <p>Please don’t include immigration status details, medical details or documents in this form<span class="chat-only"> or in chat</span>. We will ask only for what we need later, if we need it.</p>
   </div>
   <form id="f" novalidate>
     <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="100"></div>
@@ -150,7 +150,7 @@ footer p{max-width:80ch}
 <section id="privacy"><div class="wrap">
   <h2>Privacy notice</h2>
   <p>Closing the Gap (CtG) Social CIC is the data controller for information you send through this form. We use your name, email address and message only to reply to you and to improve our service. Our lawful basis is our legitimate interest in answering enquiries. We keep enquiries for 12 months after our last contact with you. If we go on to support you, we will tell you how long we keep your records. We do not sell or share your details, except where the law requires us to share information to protect someone from serious harm.</p>
-  <p>Under UK GDPR you can ask to see, correct or delete your data, or object to how we use it. Contact us at Samuel.lola@aol.com. You can also complain to the Information Commissioner’s Office at ico.org.uk. Messages sent through this form pass through a third-party service that delivers them to us by email: currently Formspree, a US-based company, so your message may be processed outside the UK. Our live chat is provided by tawk.to, a US-based company, which processes chat messages on our behalf, so chat data may be transferred outside the UK. We keep chat conversations for 12 months, as with enquiries.</p>
+  <p>Under UK GDPR you can ask to see, correct or delete your data, or object to how we use it. Contact us at Samuel.lola@aol.com. You can also complain to the Information Commissioner’s Office at ico.org.uk. Messages sent through this form pass through a third-party service that delivers them to us by email: currently Formspree, a US-based company, so your message may be processed outside the UK.<span class="chat-only"> Our live chat is provided by tawk.to, a US-based company, which processes chat messages on our behalf, so chat data may be transferred outside the UK. We keep chat conversations for 12 months, as with enquiries.</span></p>
 </div></section>
 </main>
 
@@ -169,6 +169,7 @@ const API_URL = "https://ctg-backend-i9nn.netlify.app/.netlify/functions/contact
 // ===== LIVE CHAT (tawk.to): paste the two codes from your tawk.to embed link as "PROPERTYID/WIDGETID". Leave empty to switch chat off. =====
 const TAWK_ID = "";
 // ==========================================================================================================================================
+if(TAWK_ID)document.documentElement.classList.add('has-chat');
 if(TAWK_ID){window.Tawk_API=window.Tawk_API||{};const c=document.createElement('script');c.async=true;c.src='https://embed.tawk.to/'+TAWK_ID;c.charset='UTF-8';c.setAttribute('crossorigin','*');document.head.appendChild(c)}
 const f=document.getElementById('f'),st=document.getElementById('status'),btn=document.getElementById('send');
 function show(t,c){st.className=c;st.textContent=t}
